@@ -30,7 +30,7 @@ export async function register(req, res) {
     if (err.code === "ER_DUP_ENTRY")
       return res.status(409).json({ message: "Email or phone already registered." });
     console.error(err);
-    res.status(500).json({ message: "Server error." });
+    res.status(500).json({ message: "Server error.", debug: err.code || err.message });
   }
 }
 
